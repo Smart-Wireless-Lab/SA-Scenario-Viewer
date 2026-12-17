@@ -117,6 +117,8 @@
 
   footer { color: var(--muted); font-size: 14px; display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 18px; }
   footer p { margin: 0; }
+  footer a { color: var(--accent); }
+  footer a[aria-current="page"] { color: var(--ink); text-decoration: none; font-weight: 600; }
   @media (max-width: 760px) {
     .cards { grid-template-columns: 1fr; }
     .picker { padding: 14px; }
@@ -167,12 +169,13 @@
 
   <section aria-labelledby="h-a">
     <h2 id="h-a">Three uploading schemes on the same clock</h2>
-    <p class="cap">Full FPC uploading sends every feature point cloud; likelihood-threshold uploading sends only those of likely candidates; the proposed coordination also skips candidates between robots that are already aligned. Each panel shows the edge's map and its spatial alignment graph; the bars track the uploaded volume.</p>
+    <p class="cap">Full FPC uploading sends every feature point cloud; likelihood-aware coordination requests only those of likely candidates; the proposed coordination also skips candidates between robots that are already aligned. Each panel shows the edge's map and its spatial alignment graph; the bars track the uploaded volume.</p>
     <div class="video"><video id="vid-a" controls playsinline muted preload="metadata"></video><div class="pending" id="pend-a" hidden></div></div>
   </section>
 
   <footer>
     <p>Latency runs from the start of descriptor uploading until the alignment graph is connected and the transformations are delivered. Uploaded volume counts descriptor and point-cloud payload bytes, including partial uploads. There is no timeout: every run continues until the graph is connected. The one exception is 3-robot scenario S05, where every candidate that would have aligned robot R2 received a likelihood below the threshold, so no scheme ever connects it.</p>
+    <p>More from this project: <a href="https://smart-wireless-lab.github.io/SA-Scenario-Viewer/" aria-current="page">Simulation viewer</a> · <a href="https://smart-wireless-lab.github.io/SA-Field-Test/">Field test</a> · <a href="https://smart-wireless-lab.github.io/SA-Framework/">Algorithm walkthrough</a></p>
     <p>Smart Wireless Lab · Robotics and Computer Vision Lab · Inha University</p>
   </footer>
 </div>
@@ -186,7 +189,7 @@
   const NS = [3, 6, 9, 12, 15, 18, 21];
   const SCHEMES = [
     ["Full", "Full FPC uploading", "--full"],
-    ["Threshold", "Likelihood-threshold uploading", "--thr"],
+    ["Threshold", "Likelihood-aware coordination", "--thr"],
     ["Proposed", "Proposed coordination", "--prop"]
   ];
   const pad = n => String(n).padStart(2, "0");
